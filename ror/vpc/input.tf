@@ -59,6 +59,12 @@ data "aws_acm_certificate" "ror-staging" {
   most_recent = true
 }
 
+data "aws_acm_certificate" "ror-dev" {
+  domain      = "*.dev.ror.org"
+  statuses    = ["ISSUED"]
+  most_recent = true
+}
+
 data "aws_acm_certificate" "cloudfront" {
   provider = aws.use1
   domain = "ror.org"
