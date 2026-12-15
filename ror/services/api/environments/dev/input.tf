@@ -14,7 +14,7 @@ data "aws_route53_zone" "internal" {
 }
 
 data "aws_acm_certificate" "ror" {
-  domain      = "ror.org"
+  domain      = "*.dev.ror.org"
   statuses    = ["ISSUED"]
   most_recent = true
 }
