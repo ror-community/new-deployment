@@ -241,17 +241,3 @@ resource "aws_cloudfront_distribution" "site-staging" {
       aws_lambda_function.redirect-index
     ]
 }
-
-//resource "aws_cloudfront_origin_access_identity" "search_ror_org" {}
-
-resource "aws_route53_record" "site-staging" {
-  zone_id = data.aws_route53_zone.public.zone_id
-  name = "staging.ror.org"
-  type = "A"
-
-  alias {
-    name = aws_cloudfront_distribution.site-staging.domain_name
-    zone_id = aws_cloudfront_distribution.site-staging.hosted_zone_id
-    evaluate_target_health = true
-  }
-}

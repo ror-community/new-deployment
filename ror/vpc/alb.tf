@@ -176,5 +176,5 @@ resource "aws_route53_record" "www" {
     name = "www.ror.org"
     type = "CNAME"
     ttl = var.ttl
-    records = [data.aws_lb.alb.dns_name]
+    records = ["42ec83838affde82.vercel-dns-016.com."]
 }
