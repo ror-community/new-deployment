@@ -243,16 +243,10 @@ resource "aws_cloudfront_distribution" "site-dev" {
   ]
 }
 
-//resource "aws_cloudfront_origin_access_identity" "search_ror_org" {}
-
 resource "aws_route53_record" "site-dev" {
   zone_id = data.aws_route53_zone.public.zone_id
-  name = "dev.ror.org"
-  type = "A"
-
-  alias {
-    name = aws_cloudfront_distribution.site-dev.domain_name
-    zone_id = aws_cloudfront_distribution.site-dev.hosted_zone_id
-    evaluate_target_health = true
-  }
+  name    = "dev.ror.org"
+  type    = "A"
+  ttl     = var.ttl
+  records = ["216.150.1.1", "216.150.16.1"]
 }

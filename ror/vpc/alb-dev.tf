@@ -163,14 +163,6 @@ resource "aws_lb_listener_rule" "redirect_www-dev" {
   }
 }
 
-resource "aws_route53_record" "www-dev" {
-    zone_id = data.aws_route53_zone.public.zone_id
-    name = "www.dev.ror.org"
-    type = "CNAME"
-    ttl = var.ttl
-    records = [data.aws_lb.alb-dev.dns_name]
-}
-
 # HTTP listener rule to handle API Gateway requests (higher priority than default redirect)
 resource "aws_lb_listener_rule" "api-dev-http-forward" {
   listener_arn = aws_lb_listener.alb-http-dev.arn

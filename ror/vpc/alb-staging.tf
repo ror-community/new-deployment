@@ -165,6 +165,6 @@ resource "aws_route53_record" "www-staging" {
     name = "www.staging.ror.org"
     type = "CNAME"
     ttl = var.ttl
-    records = [data.aws_lb.alb-staging.dns_name]
+    records = ["42ec83838affde82.vercel-dns-016.com."]
 }
 
