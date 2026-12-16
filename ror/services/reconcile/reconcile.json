@@ -26,18 +26,6 @@
       "value": "production"
     },
     {
-      "name": "AWS_ACCESS_KEY_ID",
-      "value": "${access_key}"
-    },
-    {
-      "name": "AWS_SECRET_ACCESS_KEY",
-      "value": "${secret_key}"
-    },
-    {
-      "name": "AWS_REGION",
-      "value": "${region}"
-    },
-    {
         "name": "ROR_API",
         "value": "${ror_api}"
       },
