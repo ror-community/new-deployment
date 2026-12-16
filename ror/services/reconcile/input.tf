@@ -64,9 +64,6 @@ data "template_file" "reconcile-dev_task" {
   template = file("reconcile-dev.json")
 
   vars = {
-    access_key  = var.access_key
-    secret_key  = var.secret_key
-    region      = var.region
     public_key  = var.public_key
     ror_api     = var.ror_api_dev
     ror_recon   = var.ror_recon_dev
@@ -78,9 +75,6 @@ data "template_file" "reconcile-staging_task" {
   template = file("reconcile-staging.json")
 
   vars = {
-    access_key  = var.access_key
-    secret_key  = var.secret_key
-    region      = var.region
     public_key  = var.public_key
     ror_api     = var.ror_api_staging
     ror_recon   = var.ror_recon_staging
